@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d6b45" />
+  <meta name="description" content="蓝莓配方制作：进尾水分析 → 离子配方调整 → 肥料用量计算 → 配肥表输出（浏览器离线即用）" />
+  <title>蓝莓配方制作</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- SheetJS 本地引入（运行时零网络依赖，file:// 可用）；缺失时购买页自动降级导出 CSV -->
+  <script defer src="js/vendor/xlsx.full.min.js"></script>
+</head>
+<body>
+  <!-- 子页返回条容器（input/result/output 由 app.js 注入，主页面隐藏） -->
+  <div id="sub-back-bar" class="sub-back-bar" role="navigation" aria-label="返回" hidden></div>
+  <div id="app"></div>
+  <!-- 底部固定功能导航 TabBar（微信 App 风格，由 app.js 渲染 5 个 tab：工作台/配方/配肥/购买/库存） -->
+  <nav id="tabbar" class="tabbar" aria-label="主导航"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 算法层（浏览器版，由小程序版 utils 生成，逐字节一致） -->
+  <script src="js/utils.bundle.js"></script>
+  <!-- 增量：肥料购买 + 库存种子数据与纯函数模块（UMD 双导出，不并入 utils.bundle.js） -->
+  <script src="js/seed-data.js"></script>
+  <script src="js/purchase.js"></script>
+  <script src="js/stock.js"></script>
+  <!-- 增量：配肥确认卡片流 + 出库联动 + 出库记录表(canvas PNG) + 购买导出（依赖 stock.js / purchase.js，顺序在后者之后） -->
+  <script src="js/confirm-flow.js"></script>
+  <script src="js/outbound-report.js"></script>
+  <script src="js/purchase-export.js"></script>
+  <!-- 应用逻辑 -->
+  <script src="js/app.js"></script>
+</body>
+</html>
